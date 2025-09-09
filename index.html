@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PanelaFácil - Loja Online</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"/>
+</head>
+<body>
+
+<header>
+  <div class="logo">PanelaFácil</div>
+  <nav>
+    <a href="#produtos">Produtos</a>
+    <a href="#promocoes">Promoções</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <div class="banner-slider swiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide"><img src="https://via.placeholder.com/1200x400.png?text=Promoção+1" alt="Promoção 1"></div>
+      <div class="swiper-slide"><img src="https://via.placeholder.com/1200x400.png?text=Promoção+2" alt="Promoção 2"></div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</section>
+
+<section id="produtos" class="produtos">
+  <h2>Nossos Produtos</h2>
+  <div class="grid-produtos">
+
+    <!-- Produto 1 -->
+    <div class="produto">
+      <div class="swiper produtoSwiper1">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="https://via.placeholder.com/300x200.png?text=Panela+Roma+Plus" alt="Roma Plus"></div>
+          <div class="swiper-slide"><img src="https://via.placeholder.com/300x200.png?text=Panela+Roma+Plus" alt="Roma Plus"></div>
+          <div class="swiper-slide"><img src="https://via.placeholder.com/300x200.png?text=Panela+Roma+Plus" alt="Roma Plus"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+      <h3>Jogo Roma Plus 10 peças</h3>
+      <p class="preco">De <span class="antigo">R$369,80</span> por <strong>R$159,40</strong></p>
+      <button onclick="comprar('Jogo Roma Plus 10 peças', 159.40)">Comprar</button>
+    </div>
+
+    <!-- Produto 2 -->
+    <div class="produto">
+      <div class="swiper produtoSwiper2">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="https://via.placeholder.com/300x200.png?text=Panela+Panelux" alt="Panelux"></div>
+          <div class="swiper-slide"><img src="https://via.placeholder.com/300x200.png?text=Panela+Panelux" alt="Panelux"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+      <h3>Jogo Panelux Magnific 4 peças</h3>
+      <p class="preco">De <span class="antigo">R$149,90</span> por <strong>R$98,70</strong></p>
+      <button onclick="comprar('Jogo Panelux Magnific 4 peças', 98.70)">Comprar</button>
+    </div>
+
+    <!-- Produto 3 -->
+    <div class="produto">
+      <div class="swiper produtoSwiper3">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide"><img src="https://via.placeholder.com/300x200.png?text=Panela+Elegan+Rosa" alt="Elegan Rosa"></div>
+          <div class="swiper-slide"><img src="https://via.placeholder.com/300x200.png?text=Panela+Elegan+Rosa" alt="Elegan Rosa"></div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+      <h3>Jogo Elegan Rosa 8 peças</h3>
+      <p class="preco">De <span class="antigo">R$158,00</span> por <strong>R$99,90</strong></p>
+      <button onclick="comprar('Jogo Elegan Rosa 8 peças', 99.90)">Comprar</button>
+    </div>
+
+  </div>
+</section>
+
+<footer id="contato">
+  <p>PanelaFácil - Imperatriz-MA | WhatsApp: (99) 99999-9999</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+<script>
+// Banner principal
+new Swiper(".banner-slider", {
+  loop: true,
+  pagination: { el: ".swiper-pagination", clickable: true },
+  navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+  autoplay: { delay: 4000 }
+});
+
+// Swiper para cada produto
+new Swiper(".produtoSwiper1", { pagination: { el: ".swiper-pagination", clickable: true } });
+new Swiper(".produtoSwiper2", { pagination: { el: ".swiper-pagination", clickable: true } });
+new Swiper(".produtoSwiper3", { pagination: { el: ".swiper-pagination", clickable: true } });
+
+// Função de compra
+function comprar(produto, preco) {
+  const nome = prompt("Digite seu nome:");
+  const endereco = prompt("Digite seu endereço:");
+  if (!nome || !endereco) { alert("Preencha todos os campos!"); return; }
+  alert(`Pedido registrado!\nProduto: ${produto}\nPreço: R$${preco.toFixed(2)}\nCliente: ${nome}\nEndereço: ${endereco}`);
+}
+</script>
+
+</body>
+</html>
